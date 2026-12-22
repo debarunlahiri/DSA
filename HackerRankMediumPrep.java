@@ -41,6 +41,8 @@ import java.util.stream.Collectors;
  *   M31-M35   Stack / monotonic stack / deque
  *   M36-M37   Design problems (LRU, frequency queries)
  *   M38-M45   HackerRank classics and interval / greedy problems
+ *   M46-M60   More frequently asked problems (BFS, binary search, backtracking,
+ *             heaps, DP, trees)
  *
  * HOW TO PICK AN APPROACH (say this out loud in the interview)
  *   "Brute force is O(n^2). The constraint says n up to 10^5, so I need O(n) or
@@ -78,7 +80,7 @@ public class HackerRankMediumPrep {
     //         window, move the left end forward until it is gone.
     // Time  : O(n)
     // ---------------------------------------------------------------------
-    static void m01(Scanner sc) {
+    static void longestUniqueSubstring(Scanner sc) {
         String text = sc.next();
         Set<Character> window = new HashSet<>();
         int left = 0;
@@ -103,7 +105,7 @@ public class HackerRankMediumPrep {
     //         Works with negative numbers too (sliding window does not).
     // Time  : O(n)   Space : O(n)
     // ---------------------------------------------------------------------
-    static void m02(Scanner sc) {
+    static void countSubarraysWithSumK(Scanner sc) {
         int n = sc.nextInt();
         int[] numbers = readInts(sc, n);
         long k = sc.nextLong();
@@ -128,7 +130,7 @@ public class HackerRankMediumPrep {
     //         outward while both sides match.
     // Time  : O(n^2)
     // ---------------------------------------------------------------------
-    static void m03(Scanner sc) {
+    static void longestPalindromicSubstring(Scanner sc) {
         String text = sc.next();
         int bestStart = 0;
         int bestLength = 1;
@@ -158,7 +160,7 @@ public class HackerRankMediumPrep {
     //         ends, they overlap - stretch the end. Otherwise start a new one.
     // Time  : O(n log n)
     // ---------------------------------------------------------------------
-    static void m04(Scanner sc) {
+    static void mergeIntervals(Scanner sc) {
         int n = sc.nextInt();
         int[][] intervals = new int[n][2];
         for (int i = 0; i < n; i++) {
@@ -189,7 +191,7 @@ public class HackerRankMediumPrep {
     //         on the rest. Skip equal numbers so triplets are not repeated.
     // Time  : O(n^2)
     // ---------------------------------------------------------------------
-    static void m05(Scanner sc) {
+    static void threeSum(Scanner sc) {
         int n = sc.nextInt();
         int[] numbers = readInts(sc, n);
         Arrays.sort(numbers);
@@ -234,7 +236,7 @@ public class HackerRankMediumPrep {
     //         can never help.
     // Time  : O(n)
     // ---------------------------------------------------------------------
-    static void m06(Scanner sc) {
+    static void containerWithMostWater(Scanner sc) {
         int n = sc.nextInt();
         int[] heights = readInts(sc, n);
         int left = 0;
@@ -260,7 +262,7 @@ public class HackerRankMediumPrep {
     //         Do one pass left-to-right and one pass right-to-left.
     // Time  : O(n)
     // ---------------------------------------------------------------------
-    static void m07(Scanner sc) {
+    static void productExceptSelf(Scanner sc) {
         int n = sc.nextInt();
         int[] numbers = readInts(sc, n);
         long[] answer = new long[n];
@@ -293,7 +295,7 @@ public class HackerRankMediumPrep {
     // Idea  : Sorted letters are the same for anagrams ("eat" -> "aet"). Use that
     //         as the map key.
     // ---------------------------------------------------------------------
-    static void m08(Scanner sc) {
+    static void groupAnagrams(Scanner sc) {
         int n = sc.nextInt();
         Map<String, List<String>> groups = new HashMap<>();
         for (int i = 0; i < n; i++) {
@@ -319,7 +321,7 @@ public class HackerRankMediumPrep {
     // Idea  : Count with a map, sort the entries by (count desc, number asc).
     // Time  : O(n log n)   (a heap gives O(n log k))
     // ---------------------------------------------------------------------
-    static void m09(Scanner sc) {
+    static void topKFrequentElements(Scanner sc) {
         int n = sc.nextInt();
         int[] numbers = readInts(sc, n);
         int k = sc.nextInt();
@@ -347,7 +349,7 @@ public class HackerRankMediumPrep {
     // Output: rotated matrix               -> 7 4 1 / 8 5 2 / 9 6 3
     // Idea  : The cell at (row, col) moves to (col, n - 1 - row).
     // ---------------------------------------------------------------------
-    static void m10(Scanner sc) {
+    static void rotateMatrixClockwise(Scanner sc) {
         int n = sc.nextInt();
         int[][] matrix = new int[n][n];
         for (int r = 0; r < n; r++) {
@@ -372,7 +374,7 @@ public class HackerRankMediumPrep {
     //         sits on top - that is the answer.
     // Time  : O(n log k)
     // ---------------------------------------------------------------------
-    static void m11(Scanner sc) {
+    static void kthLargestElement(Scanner sc) {
         int n = sc.nextInt();
         int[] numbers = readInts(sc, n);
         int k = sc.nextInt();
@@ -399,7 +401,7 @@ public class HackerRankMediumPrep {
     //         connected land and mark it as water so it is not counted again.
     // Time  : O(rows * cols)
     // ---------------------------------------------------------------------
-    static void m12(Scanner sc) {
+    static void numberOfIslands(Scanner sc) {
         int rows = sc.nextInt();
         int cols = sc.nextInt();
         int[][] grid = new int[rows][cols];
@@ -442,7 +444,7 @@ public class HackerRankMediumPrep {
     //         otherwise go to the other half.
     // Time  : O(log n)
     // ---------------------------------------------------------------------
-    static void m13(Scanner sc) {
+    static void searchInRotatedArray(Scanner sc) {
         int n = sc.nextInt();
         int[] numbers = readInts(sc, n);
         int target = sc.nextInt();
@@ -487,7 +489,7 @@ public class HackerRankMediumPrep {
     //         fits and overwrite - it keeps the tails as small as possible.
     // Time  : O(n log n)   (the simple dp[i] version is O(n^2))
     // ---------------------------------------------------------------------
-    static void m14(Scanner sc) {
+    static void longestIncreasingSubsequence(Scanner sc) {
         int n = sc.nextInt();
         int[] numbers = readInts(sc, n);
         int[] tails = new int[n];
@@ -519,7 +521,7 @@ public class HackerRankMediumPrep {
     //         loop) add ways[a - coin]. Coins in the OUTER loop means 1+2 and 2+1
     //         are counted once (combinations, not permutations).
     // ---------------------------------------------------------------------
-    static void m15(Scanner sc) {
+    static void coinChangeWays(Scanner sc) {
         int n = sc.nextInt();
         int[] coins = readInts(sc, n);
         int amount = sc.nextInt();
@@ -540,7 +542,7 @@ public class HackerRankMediumPrep {
     // Idea  : dp[i][j] = answer for the first i letters of A and first j of B.
     //         Letters match -> 1 + dp[i-1][j-1].  Else max(dp[i-1][j], dp[i][j-1]).
     // ---------------------------------------------------------------------
-    static void m16(Scanner sc) {
+    static void longestCommonSubsequence(Scanner sc) {
         String a = sc.next();
         String b = sc.next();
         int[][] dp = new int[a.length() + 1][b.length() + 1];
@@ -563,7 +565,7 @@ public class HackerRankMediumPrep {
     // Idea  : dp[i][j] = cost for first i letters of A -> first j letters of B.
     //         Same letter: copy dp[i-1][j-1]. Different: 1 + min(replace, delete, insert).
     // ---------------------------------------------------------------------
-    static void m17(Scanner sc) {
+    static void editDistance(Scanner sc) {
         String a = sc.next();
         String b = sc.next();
         int[][] dp = new int[a.length() + 1][b.length() + 1];
@@ -592,7 +594,7 @@ public class HackerRankMediumPrep {
     // Idea  : For each house choose: skip it (keep best so far) or rob it
     //         (money + best from two houses back).
     // ---------------------------------------------------------------------
-    static void m18(Scanner sc) {
+    static void houseRobber(Scanner sc) {
         int n = sc.nextInt();
         int[] money = readInts(sc, n);
         long twoBack = 0;      // best up to house i-2
@@ -613,7 +615,7 @@ public class HackerRankMediumPrep {
     //         HIGH to LOW so the same item is not used twice.
     // Time  : O(n * W)
     // ---------------------------------------------------------------------
-    static void m19(Scanner sc) {
+    static void zeroOneKnapsack(Scanner sc) {
         int n = sc.nextInt();
         int capacity = sc.nextInt();
         int[] weights = readInts(sc, n);
@@ -633,7 +635,7 @@ public class HackerRankMediumPrep {
     // Output: smallest sum from top-left to bottom-right moving only right or down   -> 7
     // Idea  : cost[r][c] = grid[r][c] + min(cost from above, cost from left).
     // ---------------------------------------------------------------------
-    static void m20(Scanner sc) {
+    static void minimumPathSum(Scanner sc) {
         int rows = sc.nextInt();
         int cols = sc.nextInt();
         int[][] grid = new int[rows][cols];
@@ -660,7 +662,7 @@ public class HackerRankMediumPrep {
     // Idea  : canBreak[i] = the first i letters can be split. canBreak[i] is true
     //         if some earlier point j is true and s[j..i] is a dictionary word.
     // ---------------------------------------------------------------------
-    static void m21(Scanner sc) {
+    static void wordBreak(Scanner sc) {
         String text = sc.next();
         int n = sc.nextInt();
         Set<String> dictionary = new HashSet<>();
@@ -687,7 +689,7 @@ public class HackerRankMediumPrep {
     // Idea  : Like climbing stairs. ways[i] = (last 1 digit is valid ? ways[i-1])
     //                                       + (last 2 digits are 10..26 ? ways[i-2]).
     // ---------------------------------------------------------------------
-    static void m22(Scanner sc) {
+    static void decodeWays(Scanner sc) {
         String digits = sc.next();
         int n = digits.length();
         long[] ways = new long[n + 1];
@@ -717,7 +719,7 @@ public class HackerRankMediumPrep {
     // Idea  : Add '(' if we still have some left. Add ')' only if it would not
     //         close more than we opened.
     // ---------------------------------------------------------------------
-    static void m23(Scanner sc) {
+    static void validParenthesesCombinations(Scanner sc) {
         int n = sc.nextInt();
         generateParentheses(0, 0, n, new StringBuilder());
     }
@@ -747,7 +749,7 @@ public class HackerRankMediumPrep {
     // Idea  : At each step add the current subset to the answer, then try adding
     //         each remaining number one by one (and remove it again after).
     // ---------------------------------------------------------------------
-    static void m24(Scanner sc) {
+    static void allSubsets(Scanner sc) {
         int n = sc.nextInt();
         int[] numbers = readInts(sc, n);
         Arrays.sort(numbers);
@@ -775,7 +777,7 @@ public class HackerRankMediumPrep {
     //         letter if it equals the previous letter and that one is not used
     //         (this avoids the same arrangement twice).
     // ---------------------------------------------------------------------
-    static void m25(Scanner sc) {
+    static void distinctPermutations(Scanner sc) {
         char[] letters = sc.next().toCharArray();
         Arrays.sort(letters);
         permute(letters, new boolean[letters.length], new StringBuilder());
@@ -825,7 +827,7 @@ public class HackerRankMediumPrep {
     // Idea  : Smaller goes left, bigger goes right. Inorder of a BST is sorted.
     //         Level order uses a queue (BFS).
     // ---------------------------------------------------------------------
-    static void m26(Scanner sc) {
+    static void binarySearchTreeTraversals(Scanner sc) {
         int n = sc.nextInt();
         TreeNode root = null;
         for (int i = 0; i < n; i++) {
@@ -891,7 +893,7 @@ public class HackerRankMediumPrep {
     //         order, so the oldest item ends on top). Each item moves only once,
     //         so every operation is O(1) on average.
     // ---------------------------------------------------------------------
-    static void m27(Scanner sc) {
+    static void queueUsingTwoStacks(Scanner sc) {
         int q = sc.nextInt();
         Deque<Integer> in = new ArrayDeque<>();
         Deque<Integer> out = new ArrayDeque<>();
@@ -928,7 +930,7 @@ public class HackerRankMediumPrep {
     //         improve the distance of its neighbours.
     // Time  : O((n + m) log n)
     // ---------------------------------------------------------------------
-    static void m28(Scanner sc) {
+    static void dijkstraShortestPath(Scanner sc) {
         int n = sc.nextInt();
         int m = sc.nextInt();
         List<List<int[]>> graph = new ArrayList<>();
@@ -977,7 +979,7 @@ public class HackerRankMediumPrep {
     // Idea  : Each person starts alone. For every pair, UNION their groups.
     //         find() returns the group leader. Path compression keeps it fast.
     // ---------------------------------------------------------------------
-    static void m29(Scanner sc) {
+    static void connectedComponents(Scanner sc) {
         int n = sc.nextInt();
         int m = sc.nextInt();
         int[] parent = new int[n + 1];
@@ -1024,7 +1026,7 @@ public class HackerRankMediumPrep {
     //         the courses that depend on them. If not all courses get taken, there
     //         is a cycle.
     // ---------------------------------------------------------------------
-    static void m30(Scanner sc) {
+    static void courseSchedule(Scanner sc) {
         int n = sc.nextInt();
         int m = sc.nextInt();
         List<List<Integer>> next = new ArrayList<>();
@@ -1072,7 +1074,7 @@ public class HackerRankMediumPrep {
     //         front is always the maximum of the current window.
     // Time  : O(n)
     // ---------------------------------------------------------------------
-    static void m31(Scanner sc) {
+    static void slidingWindowMaximum(Scanner sc) {
         int n = sc.nextInt();
         int k = sc.nextInt();
         int[] numbers = readInts(sc, n);
@@ -1100,7 +1102,7 @@ public class HackerRankMediumPrep {
     // Idea  : Sliding window with a count map. If the map has more than k letters,
     //         shrink from the left until it is k again.
     // ---------------------------------------------------------------------
-    static void m32(Scanner sc) {
+    static void longestSubstringWithKDistinct(Scanner sc) {
         String text = sc.next();
         int k = sc.nextInt();
         Map<Character, Integer> count = new HashMap<>();
@@ -1130,7 +1132,7 @@ public class HackerRankMediumPrep {
     // Idea  : Walk left to right with a stack of indexes still waiting for a
     //         bigger number. A new number answers every smaller number on the stack.
     // ---------------------------------------------------------------------
-    static void m33(Scanner sc) {
+    static void nextGreaterElement(Scanner sc) {
         int n = sc.nextInt();
         int[] numbers = readInts(sc, n);
         int[] answer = new int[n];
@@ -1152,7 +1154,7 @@ public class HackerRankMediumPrep {
     //         -> 1 1 4 2 1 1 0 0
     // Idea  : Same monotonic-stack idea as M33, but store the distance in days.
     // ---------------------------------------------------------------------
-    static void m34(Scanner sc) {
+    static void dailyTemperatures(Scanner sc) {
         int n = sc.nextInt();
         int[] temperatures = readInts(sc, n);
         int[] answer = new int[n];
@@ -1176,7 +1178,7 @@ public class HackerRankMediumPrep {
     //         because that side decides the water level.
     // Time  : O(n)   Space : O(1)
     // ---------------------------------------------------------------------
-    static void m35(Scanner sc) {
+    static void trappingRainWater(Scanner sc) {
         int n = sc.nextInt();
         int[] heights = readInts(sc, n);
         int left = 0;
@@ -1225,7 +1227,7 @@ public class HackerRankMediumPrep {
     // Idea  : See LruCache above. When it is full, the least recently used key is
     //         removed. GET also counts as "use".
     // ---------------------------------------------------------------------
-    static void m36(Scanner sc) {
+    static void lruCacheCommands(Scanner sc) {
         int capacity = sc.nextInt();
         int q = sc.nextInt();
         LruCache cache = new LruCache(capacity);
@@ -1249,7 +1251,7 @@ public class HackerRankMediumPrep {
     //         howManyHave[f] = how many numbers appear exactly f times.
     //         Update both on every add/remove. A type-3 answer is then O(1).
     // ---------------------------------------------------------------------
-    static void m37(Scanner sc) {
+    static void frequencyQueries(Scanner sc) {
         int q = sc.nextInt();
         Map<Integer, Integer> count = new HashMap<>();
         Map<Integer, Integer> howManyHave = new HashMap<>();
@@ -1295,7 +1297,7 @@ public class HackerRankMediumPrep {
     //         height x (distance between this bar and the new top of the stack).
     // Time  : O(n)
     // ---------------------------------------------------------------------
-    static void m38(Scanner sc) {
+    static void largestRectangleInHistogram(Scanner sc) {
         int n = sc.nextInt();
         int[] heights = readInts(sc, n);
         Deque<Integer> stack = new ArrayDeque<>();
@@ -1320,7 +1322,7 @@ public class HackerRankMediumPrep {
     // Idea  : Number x belongs at index x - 1. While the number at position i is
     //         not i + 1, swap it into its correct place. Each swap fixes one number.
     // ---------------------------------------------------------------------
-    static void m39(Scanner sc) {
+    static void minimumSwaps(Scanner sc) {
         int n = sc.nextInt();
         int[] numbers = readInts(sc, n);
         int swaps = 0;
@@ -1347,7 +1349,7 @@ public class HackerRankMediumPrep {
     //         The running (prefix) sum of that array gives the real values.
     // Time  : O(n + m).  Use long - values get huge.
     // ---------------------------------------------------------------------
-    static void m40(Scanner sc) {
+    static void arrayManipulation(Scanner sc) {
         int n = sc.nextInt();
         int m = sc.nextInt();
         long[] difference = new long[n + 2];
@@ -1375,7 +1377,7 @@ public class HackerRankMediumPrep {
     //         how many substrings share the same sorted form. A group of c equal
     //         ones makes c * (c - 1) / 2 pairs.
     // ---------------------------------------------------------------------
-    static void m41(Scanner sc) {
+    static void sherlockAndAnagrams(Scanner sc) {
         String text = sc.next();
         long pairs = 0;
         for (int length = 1; length < text.length(); length++) {
@@ -1400,7 +1402,7 @@ public class HackerRankMediumPrep {
     // Idea  : A negative number can turn the smallest product into the biggest,
     //         so track BOTH the max and the min product ending at each position.
     // ---------------------------------------------------------------------
-    static void m42(Scanner sc) {
+    static void maximumProductSubarray(Scanner sc) {
         int n = sc.nextInt();
         int[] numbers = readInts(sc, n);
         long maxEnding = numbers[0];
@@ -1429,7 +1431,7 @@ public class HackerRankMediumPrep {
     //         (currentEnd). When we pass it, we need one more jump, and the new
     //         reach is the farthest point seen so far.
     // ---------------------------------------------------------------------
-    static void m43(Scanner sc) {
+    static void jumpGame(Scanner sc) {
         int n = sc.nextInt();
         int[] steps = readInts(sc, n);
         int jumps = 0;
@@ -1453,7 +1455,7 @@ public class HackerRankMediumPrep {
     //         starts: if a meeting starts before the earliest one ends, we need a
     //         new room; otherwise a room was freed.
     // ---------------------------------------------------------------------
-    static void m44(Scanner sc) {
+    static void meetingRooms(Scanner sc) {
         int n = sc.nextInt();
         int[] starts = new int[n];
         int[] ends = new int[n];
@@ -1485,7 +1487,7 @@ public class HackerRankMediumPrep {
     //         NO smaller neighbour (x - 1 is missing). That makes it O(n), not
     //         O(n log n) like sorting.
     // ---------------------------------------------------------------------
-    static void m45(Scanner sc) {
+    static void longestConsecutiveSequence(Scanner sc) {
         int n = sc.nextInt();
         Set<Integer> numbers = new HashSet<>();
         for (int i = 0; i < n; i++) {
@@ -1505,26 +1507,522 @@ public class HackerRankMediumPrep {
     }
 
     // =====================================================================
+    // MORE FREQUENTLY ASKED PROBLEMS
+    // =====================================================================
+
+    // ---------------------------------------------------------------------
+    // M46. Minimum Window Substring
+    // Question: Find the shortest part of s that contains every letter of t,
+    //           including repeated letters. Print NONE if there is no such part.
+    // Input : s and t                      Sample: ADOBECODEBANC ABC
+    // Output: the shortest window          -> BANC
+    // Idea  : Grow the window to the right until nothing is missing, then shrink it
+    //         from the left while it is still valid.
+    // Time  : O(n)
+    // ---------------------------------------------------------------------
+    static void minimumWindowSubstring(Scanner sc) {
+        String text = sc.next();
+        String wanted = sc.next();
+        Map<Character, Integer> need = new HashMap<>();
+        for (char c : wanted.toCharArray()) {
+            need.put(c, need.getOrDefault(c, 0) + 1);
+        }
+        int missing = wanted.length();
+        int left = 0;
+        int bestStart = 0;
+        int bestLength = Integer.MAX_VALUE;
+        for (int right = 0; right < text.length(); right++) {
+            char added = text.charAt(right);
+            if (need.getOrDefault(added, 0) > 0) {
+                missing--;
+            }
+            need.put(added, need.getOrDefault(added, 0) - 1);
+            while (missing == 0) {
+                if (right - left + 1 < bestLength) {
+                    bestLength = right - left + 1;
+                    bestStart = left;
+                }
+                char removed = text.charAt(left++);
+                need.put(removed, need.get(removed) + 1);
+                if (need.get(removed) > 0) {
+                    missing++;                          // window is no longer valid
+                }
+            }
+        }
+        System.out.println(bestLength == Integer.MAX_VALUE
+                ? "NONE" : text.substring(bestStart, bestStart + bestLength));
+    }
+
+    // ---------------------------------------------------------------------
+    // M47. Rotting Oranges
+    // Question: 0 = empty, 1 = fresh, 2 = rotten. Every minute a rotten orange rots
+    //           its four neighbours. How many minutes until none is fresh?
+    // Input : rows cols, then the grid     Sample: 3 3 / 2 1 1 / 1 1 0 / 0 1 1
+    // Output: minutes, or -1 if impossible -> 4
+    // Idea  : BFS starting from ALL rotten oranges at the same time. One BFS level
+    //         is one minute.
+    // Time  : O(rows * cols)
+    // ---------------------------------------------------------------------
+    static void rottingOranges(Scanner sc) {
+        int rows = sc.nextInt();
+        int cols = sc.nextInt();
+        int[][] grid = new int[rows][cols];
+        Deque<int[]> queue = new ArrayDeque<>();
+        int fresh = 0;
+        for (int r = 0; r < rows; r++) {
+            for (int c = 0; c < cols; c++) {
+                grid[r][c] = sc.nextInt();
+                if (grid[r][c] == 2) {
+                    queue.add(new int[]{r, c});
+                } else if (grid[r][c] == 1) {
+                    fresh++;
+                }
+            }
+        }
+        int[][] moves = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+        int minutes = 0;
+        while (!queue.isEmpty() && fresh > 0) {
+            for (int i = queue.size(); i > 0; i--) {
+                int[] cell = queue.poll();
+                for (int[] move : moves) {
+                    int r = cell[0] + move[0];
+                    int c = cell[1] + move[1];
+                    if (r >= 0 && r < rows && c >= 0 && c < cols && grid[r][c] == 1) {
+                        grid[r][c] = 2;
+                        fresh--;
+                        queue.add(new int[]{r, c});
+                    }
+                }
+            }
+            minutes++;
+        }
+        System.out.println(fresh == 0 ? minutes : -1);
+    }
+
+    // ---------------------------------------------------------------------
+    // M48. Koko Eating Bananas (binary search on the answer)
+    // Question: There are piles of bananas and h hours (h >= number of piles). Each
+    //           hour Koko eats up to k from ONE pile. Find the smallest k that
+    //           finishes in time.
+    // Input : n, the piles, then h         Sample: 4 / 3 6 7 11 / 8
+    // Output: smallest speed               -> 4
+    // Idea  : A faster speed never needs more hours, so binary search the speed.
+    // Time  : O(n log max)
+    // ---------------------------------------------------------------------
+    static void kokoEatingBananas(Scanner sc) {
+        int n = sc.nextInt();
+        int[] piles = readInts(sc, n);
+        long hoursAllowed = sc.nextLong();
+        int low = 1;
+        int high = Arrays.stream(piles).max().getAsInt();
+        while (low < high) {
+            int speed = low + (high - low) / 2;
+            long hours = 0;
+            for (int pile : piles) {
+                hours += (pile + (long) speed - 1) / speed;     // round up
+            }
+            if (hours <= hoursAllowed) {
+                high = speed;                                   // try slower
+            } else {
+                low = speed + 1;
+            }
+        }
+        System.out.println(low);
+    }
+
+    // ---------------------------------------------------------------------
+    // M49. First and Last Position in a Sorted Array
+    // Question: Find where the target starts and ends in a sorted array, in O(log n).
+    // Input : n, the array, then target    Sample: 6 / 5 7 7 8 8 10 / 8
+    // Output: first and last index         -> 3 4   (-1 -1 if absent)
+    // Idea  : Binary search for the first index >= target, then for the first
+    //         index >= target + 1.
+    // ---------------------------------------------------------------------
+    static void firstAndLastPosition(Scanner sc) {
+        int n = sc.nextInt();
+        int[] numbers = readInts(sc, n);
+        int target = sc.nextInt();
+        int first = lowerBound(numbers, target);
+        if (first == n || numbers[first] != target) {
+            System.out.println("-1 -1");
+            return;
+        }
+        System.out.println(first + " " + (lowerBound(numbers, target + 1L) - 1));
+    }
+
+    // First index whose value is >= target (array length if none).
+    static int lowerBound(int[] sorted, long target) {
+        int low = 0;
+        int high = sorted.length;
+        while (low < high) {
+            int mid = low + (high - low) / 2;
+            if (sorted[mid] < target) {
+                low = mid + 1;
+            } else {
+                high = mid;
+            }
+        }
+        return low;
+    }
+
+    // ---------------------------------------------------------------------
+    // M50. Combination Sum
+    // Question: Using distinct positive numbers any number of times, print every
+    //           combination that adds up to the target.
+    // Input : n, the numbers, then target  Sample: 4 / 2 3 6 7 / 7
+    // Output: one combination per line     -> 2 2 3 / 7
+    // Idea  : Backtracking. Pick a number, go deeper with the smaller target, then
+    //         remove it. Never go back to earlier numbers, so no repeats.
+    // ---------------------------------------------------------------------
+    static void combinationSum(Scanner sc) {
+        int n = sc.nextInt();
+        int[] numbers = readInts(sc, n);
+        int target = sc.nextInt();
+        Arrays.sort(numbers);
+        findCombinations(0, target, numbers, new ArrayList<>());
+    }
+
+    static void findCombinations(int start, int remaining, int[] numbers, List<Integer> current) {
+        if (remaining == 0) {
+            System.out.println(join(current));
+            return;
+        }
+        for (int i = start; i < numbers.length && numbers[i] <= remaining; i++) {
+            current.add(numbers[i]);
+            findCombinations(i, remaining - numbers[i], numbers, current);   // i: reuse allowed
+            current.remove(current.size() - 1);                              // undo
+        }
+    }
+
+    // ---------------------------------------------------------------------
+    // M51. N-Queens (count the solutions)
+    // Question: In how many ways can n queens be placed on an n x n board so that no
+    //           two attack each other?
+    // Input : n                            Sample: 4
+    // Output: number of solutions          -> 2
+    // Idea  : Place one queen per row. Remember used columns and both diagonals.
+    // ---------------------------------------------------------------------
+    static void nQueens(Scanner sc) {
+        int n = sc.nextInt();
+        System.out.println(placeQueens(0, n, new HashSet<>(), new HashSet<>(), new HashSet<>()));
+    }
+
+    static int placeQueens(int row, int n, Set<Integer> columns, Set<Integer> diagonals,
+                           Set<Integer> antiDiagonals) {
+        if (row == n) {
+            return 1;
+        }
+        int solutions = 0;
+        for (int col = 0; col < n; col++) {
+            if (columns.contains(col) || diagonals.contains(row - col)
+                    || antiDiagonals.contains(row + col)) {
+                continue;                                       // square is attacked
+            }
+            columns.add(col);
+            diagonals.add(row - col);
+            antiDiagonals.add(row + col);
+            solutions += placeQueens(row + 1, n, columns, diagonals, antiDiagonals);
+            columns.remove(col);                                // undo
+            diagonals.remove(row - col);
+            antiDiagonals.remove(row + col);
+        }
+        return solutions;
+    }
+
+    // ---------------------------------------------------------------------
+    // M52. Word Ladder
+    // Question: Change one letter at a time to turn the start word into the end word.
+    //           Every step must be a dictionary word. Find the shortest ladder.
+    // Input : start end, n, then n words (lower case)
+    //         Sample: hit cog / 6 / hot dot dog lot log cog
+    // Output: number of words in the ladder (0 if none)   -> 5
+    // Idea  : Shortest path with equal steps = BFS.
+    // Time  : O(n x length^2 x 26)
+    // ---------------------------------------------------------------------
+    static void wordLadder(Scanner sc) {
+        String start = sc.next();
+        String end = sc.next();
+        int n = sc.nextInt();
+        Set<String> unused = new HashSet<>();
+        for (int i = 0; i < n; i++) {
+            unused.add(sc.next());
+        }
+        Deque<String> queue = new ArrayDeque<>();
+        queue.add(start);
+        int words = 1;
+        while (!queue.isEmpty()) {
+            for (int i = queue.size(); i > 0; i--) {
+                String word = queue.poll();
+                if (word.equals(end)) {
+                    System.out.println(words);
+                    return;
+                }
+                char[] letters = word.toCharArray();
+                for (int position = 0; position < letters.length; position++) {
+                    char original = letters[position];
+                    for (char c = 'a'; c <= 'z'; c++) {
+                        letters[position] = c;
+                        String next = new String(letters);
+                        if (unused.remove(next)) {              // visit each word once
+                            queue.add(next);
+                        }
+                    }
+                    letters[position] = original;
+                }
+            }
+            words++;
+        }
+        System.out.println(0);
+    }
+
+    // ---------------------------------------------------------------------
+    // M53. Partition Equal Subset Sum
+    // Question: Can the positive numbers be split into two groups with equal sums?
+    // Input : n, then the array            Sample: 4 / 1 5 11 5
+    // Output: YES or NO                    -> YES
+    // Idea  : Look for a subset that adds up to half of the total (0/1 knapsack).
+    // Time  : O(n x sum)
+    // ---------------------------------------------------------------------
+    static void partitionEqualSubset(Scanner sc) {
+        int n = sc.nextInt();
+        int[] numbers = readInts(sc, n);
+        int total = Arrays.stream(numbers).sum();
+        if (total % 2 != 0) {
+            System.out.println("NO");
+            return;
+        }
+        boolean[] reachable = new boolean[total / 2 + 1];
+        reachable[0] = true;
+        for (int number : numbers) {
+            for (int sum = total / 2; sum >= number; sum--) {   // high to low: use once
+                reachable[sum] |= reachable[sum - number];
+            }
+        }
+        System.out.println(reachable[total / 2] ? "YES" : "NO");
+    }
+
+    // ---------------------------------------------------------------------
+    // M54. Gas Station
+    // Question: Stations are in a circle. Station i gives gas[i] and it costs cost[i]
+    //           to reach the next one. From which station can you complete a round?
+    // Input : n, the gas, then the cost    Sample: 5 / 1 2 3 4 5 / 3 4 5 1 2
+    // Output: start index, or -1           -> 3
+    // Idea  : If total gas >= total cost an answer exists. Whenever the tank goes
+    //         negative, restart from the next station.
+    // Time  : O(n)
+    // ---------------------------------------------------------------------
+    static void gasStation(Scanner sc) {
+        int n = sc.nextInt();
+        int[] gas = readInts(sc, n);
+        int[] cost = readInts(sc, n);
+        long total = 0;
+        long tank = 0;
+        int start = 0;
+        for (int i = 0; i < n; i++) {
+            total += gas[i] - cost[i];
+            tank += gas[i] - cost[i];
+            if (tank < 0) {
+                start = i + 1;
+                tank = 0;
+            }
+        }
+        System.out.println(total >= 0 ? start : -1);
+    }
+
+    // ---------------------------------------------------------------------
+    // M55. Can Place Flowers
+    // Question: 1 = planted, 0 = empty. Flowers cannot be next to each other. Can n
+    //           more flowers be planted?
+    // Input : size, the flowerbed, then n  Sample: 5 / 1 0 0 0 1 / 1
+    // Output: YES or NO                    -> YES
+    // Idea  : Plant greedily wherever both neighbours are empty.
+    // Time  : O(size)
+    // ---------------------------------------------------------------------
+    static void canPlaceFlowers(Scanner sc) {
+        int size = sc.nextInt();
+        int[] bed = readInts(sc, size);
+        int n = sc.nextInt();
+        int planted = 0;
+        for (int i = 0; i < size; i++) {
+            boolean leftEmpty = i == 0 || bed[i - 1] == 0;
+            boolean rightEmpty = i == size - 1 || bed[i + 1] == 0;
+            if (bed[i] == 0 && leftEmpty && rightEmpty) {
+                bed[i] = 1;
+                planted++;
+            }
+        }
+        System.out.println(planted >= n ? "YES" : "NO");
+    }
+
+    // ---------------------------------------------------------------------
+    // M56. Cheapest Flight With At Most K Stops
+    // Question: Find the cheapest price from source to destination using at most k
+    //           stops. Flights are one-way.
+    // Input : cities m, m lines "from to price", then source destination k
+    //         Sample: 3 3 / 0 1 100 / 1 2 100 / 0 2 500 / 0 2 1
+    // Output: price, or -1                 -> 200
+    // Idea  : Bellman-Ford, k + 1 rounds. Each round reads the previous round's copy
+    //         so it adds only one flight.
+    // Time  : O(k x m)
+    // ---------------------------------------------------------------------
+    static void cheapestFlightWithStops(Scanner sc) {
+        int cities = sc.nextInt();
+        int m = sc.nextInt();
+        int[][] flights = new int[m][];
+        for (int i = 0; i < m; i++) {
+            flights[i] = readInts(sc, 3);
+        }
+        int source = sc.nextInt();
+        int destination = sc.nextInt();
+        int k = sc.nextInt();
+        long[] cost = new long[cities];
+        Arrays.fill(cost, Long.MAX_VALUE);
+        cost[source] = 0;
+        for (int round = 0; round <= k; round++) {
+            long[] next = cost.clone();
+            for (int[] flight : flights) {
+                if (cost[flight[0]] != Long.MAX_VALUE) {
+                    next[flight[1]] = Math.min(next[flight[1]], cost[flight[0]] + flight[2]);
+                }
+            }
+            cost = next;
+        }
+        System.out.println(cost[destination] == Long.MAX_VALUE ? -1 : cost[destination]);
+    }
+
+    // ---------------------------------------------------------------------
+    // M57. Balanced Brackets (HackerRank classic)
+    // Question: For each string say whether every bracket is closed in the right order.
+    // Input : n, then n bracket strings    Sample: 3 / {[()]} {[(])} {{[[(())]]}}
+    // Output: YES or NO for each           -> YES / NO / YES
+    // Idea  : Push the closing bracket you expect; each closer must match the top.
+    // ---------------------------------------------------------------------
+    static void balancedBrackets(Scanner sc) {
+        int n = sc.nextInt();
+        for (int i = 0; i < n; i++) {
+            Deque<Character> expected = new ArrayDeque<>();
+            boolean balanced = true;
+            for (char c : sc.next().toCharArray()) {
+                if (c == '(') {
+                    expected.push(')');
+                } else if (c == '[') {
+                    expected.push(']');
+                } else if (c == '{') {
+                    expected.push('}');
+                } else if (expected.isEmpty() || expected.pop() != c) {
+                    balanced = false;
+                    break;
+                }
+            }
+            System.out.println(balanced && expected.isEmpty() ? "YES" : "NO");
+        }
+    }
+
+    // ---------------------------------------------------------------------
+    // M58. Running Median (HackerRank classic)
+    // Question: Numbers arrive one at a time. After each one, print the median.
+    // Input : n, then n numbers            Sample: 6 / 12 4 5 3 8 7
+    // Output: median with one decimal      -> 12.0 8.0 5.0 4.5 5.0 6.0 (one per line)
+    // Idea  : A max-heap holds the smaller half and a min-heap the bigger half.
+    // Time  : O(n log n)
+    // ---------------------------------------------------------------------
+    static void runningMedian(Scanner sc) {
+        int n = sc.nextInt();
+        PriorityQueue<Integer> smaller = new PriorityQueue<>(Collections.reverseOrder());
+        PriorityQueue<Integer> bigger = new PriorityQueue<>();
+        for (int i = 0; i < n; i++) {
+            smaller.add(sc.nextInt());
+            bigger.add(smaller.poll());             // keeps the halves in order
+            if (bigger.size() > smaller.size()) {
+                smaller.add(bigger.poll());         // keeps the sizes balanced
+            }
+            double median = smaller.size() > bigger.size()
+                    ? smaller.peek()
+                    : ((long) smaller.peek() + bigger.peek()) / 2.0;
+            System.out.println(median);
+        }
+    }
+
+    // ---------------------------------------------------------------------
+    // M59. Maximum Subarray (Kadane)
+    // Question: Find the largest sum of any continuous part of the array.
+    // Input : n, then the array            Sample: 9 / -2 1 -3 4 -1 2 1 -5 4
+    // Output: largest sum                  -> 6
+    // Idea  : At each number, either extend the previous part or start again here.
+    // Time  : O(n)
+    // ---------------------------------------------------------------------
+    static void maximumSubarray(Scanner sc) {
+        int n = sc.nextInt();
+        int[] numbers = readInts(sc, n);
+        long current = numbers[0];
+        long best = numbers[0];
+        for (int i = 1; i < n; i++) {
+            current = Math.max(numbers[i], current + numbers[i]);
+            best = Math.max(best, current);
+        }
+        System.out.println(best);
+    }
+
+    // ---------------------------------------------------------------------
+    // M60. Lowest Common Ancestor in a BST
+    // Question: Find the deepest node that has both values in its subtree.
+    // Input : n, the BST insert order, then two values that are in the tree
+    //         Sample: 7 / 6 2 8 0 4 7 9 / 2 8
+    // Output: the ancestor value           -> 6
+    // Idea  : Walk down from the root. The first node that lies between the two
+    //         values (or equals one) is the answer.
+    // Time  : O(height)
+    // ---------------------------------------------------------------------
+    static void lowestCommonAncestor(Scanner sc) {
+        int n = sc.nextInt();
+        TreeNode root = null;
+        for (int i = 0; i < n; i++) {
+            root = insertIntoBst(root, sc.nextInt());
+        }
+        int first = sc.nextInt();
+        int second = sc.nextInt();
+        TreeNode node = root;
+        while (node != null) {
+            if (first < node.value && second < node.value) {
+                node = node.left;
+            } else if (first > node.value && second > node.value) {
+                node = node.right;
+            } else {
+                System.out.println(node.value);
+                return;
+            }
+        }
+    }
+
+    // =====================================================================
     // PRACTICE RUNNER
     // =====================================================================
 
     public static void main(String[] args) {
         List<Consumer<Scanner>> problems = Arrays.asList(
-                HackerRankMediumPrep::m01, HackerRankMediumPrep::m02, HackerRankMediumPrep::m03,
-                HackerRankMediumPrep::m04, HackerRankMediumPrep::m05, HackerRankMediumPrep::m06,
-                HackerRankMediumPrep::m07, HackerRankMediumPrep::m08, HackerRankMediumPrep::m09,
-                HackerRankMediumPrep::m10, HackerRankMediumPrep::m11, HackerRankMediumPrep::m12,
-                HackerRankMediumPrep::m13, HackerRankMediumPrep::m14, HackerRankMediumPrep::m15,
-                HackerRankMediumPrep::m16, HackerRankMediumPrep::m17, HackerRankMediumPrep::m18,
-                HackerRankMediumPrep::m19, HackerRankMediumPrep::m20, HackerRankMediumPrep::m21,
-                HackerRankMediumPrep::m22, HackerRankMediumPrep::m23, HackerRankMediumPrep::m24,
-                HackerRankMediumPrep::m25, HackerRankMediumPrep::m26, HackerRankMediumPrep::m27,
-                HackerRankMediumPrep::m28, HackerRankMediumPrep::m29, HackerRankMediumPrep::m30,
-                HackerRankMediumPrep::m31, HackerRankMediumPrep::m32, HackerRankMediumPrep::m33,
-                HackerRankMediumPrep::m34, HackerRankMediumPrep::m35, HackerRankMediumPrep::m36,
-                HackerRankMediumPrep::m37, HackerRankMediumPrep::m38, HackerRankMediumPrep::m39,
-                HackerRankMediumPrep::m40, HackerRankMediumPrep::m41, HackerRankMediumPrep::m42,
-                HackerRankMediumPrep::m43, HackerRankMediumPrep::m44, HackerRankMediumPrep::m45);
+                HackerRankMediumPrep::longestUniqueSubstring, HackerRankMediumPrep::countSubarraysWithSumK, HackerRankMediumPrep::longestPalindromicSubstring,
+                HackerRankMediumPrep::mergeIntervals, HackerRankMediumPrep::threeSum, HackerRankMediumPrep::containerWithMostWater,
+                HackerRankMediumPrep::productExceptSelf, HackerRankMediumPrep::groupAnagrams, HackerRankMediumPrep::topKFrequentElements,
+                HackerRankMediumPrep::rotateMatrixClockwise, HackerRankMediumPrep::kthLargestElement, HackerRankMediumPrep::numberOfIslands,
+                HackerRankMediumPrep::searchInRotatedArray, HackerRankMediumPrep::longestIncreasingSubsequence, HackerRankMediumPrep::coinChangeWays,
+                HackerRankMediumPrep::longestCommonSubsequence, HackerRankMediumPrep::editDistance, HackerRankMediumPrep::houseRobber,
+                HackerRankMediumPrep::zeroOneKnapsack, HackerRankMediumPrep::minimumPathSum, HackerRankMediumPrep::wordBreak,
+                HackerRankMediumPrep::decodeWays, HackerRankMediumPrep::validParenthesesCombinations, HackerRankMediumPrep::allSubsets,
+                HackerRankMediumPrep::distinctPermutations, HackerRankMediumPrep::binarySearchTreeTraversals, HackerRankMediumPrep::queueUsingTwoStacks,
+                HackerRankMediumPrep::dijkstraShortestPath, HackerRankMediumPrep::connectedComponents, HackerRankMediumPrep::courseSchedule,
+                HackerRankMediumPrep::slidingWindowMaximum, HackerRankMediumPrep::longestSubstringWithKDistinct, HackerRankMediumPrep::nextGreaterElement,
+                HackerRankMediumPrep::dailyTemperatures, HackerRankMediumPrep::trappingRainWater, HackerRankMediumPrep::lruCacheCommands,
+                HackerRankMediumPrep::frequencyQueries, HackerRankMediumPrep::largestRectangleInHistogram, HackerRankMediumPrep::minimumSwaps,
+                HackerRankMediumPrep::arrayManipulation, HackerRankMediumPrep::sherlockAndAnagrams, HackerRankMediumPrep::maximumProductSubarray,
+                HackerRankMediumPrep::jumpGame, HackerRankMediumPrep::meetingRooms, HackerRankMediumPrep::longestConsecutiveSequence,
+                HackerRankMediumPrep::minimumWindowSubstring, HackerRankMediumPrep::rottingOranges,
+                HackerRankMediumPrep::kokoEatingBananas, HackerRankMediumPrep::firstAndLastPosition,
+                HackerRankMediumPrep::combinationSum, HackerRankMediumPrep::nQueens,
+                HackerRankMediumPrep::wordLadder, HackerRankMediumPrep::partitionEqualSubset,
+                HackerRankMediumPrep::gasStation, HackerRankMediumPrep::canPlaceFlowers,
+                HackerRankMediumPrep::cheapestFlightWithStops, HackerRankMediumPrep::balancedBrackets,
+                HackerRankMediumPrep::runningMedian, HackerRankMediumPrep::maximumSubarray,
+                HackerRankMediumPrep::lowestCommonAncestor);
 
         Scanner sc = new Scanner(System.in);
         int problem = sc.nextInt();
