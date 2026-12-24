@@ -115,7 +115,7 @@ public class WitchDsaStreamPrep {
         if (n <= 1) {
             return false;          // 0 and 1 are not prime
         }
-        for (int i = 2; i * i <= n; i++) {
+        for (int i = 2; i <= n / i; i++) {   // same as i * i <= n, without overflow
             if (n % i == 0) {
                 return false;      // divisible, so not prime
             }
@@ -456,7 +456,7 @@ public class WitchDsaStreamPrep {
     //           efficiently.
     // Example : 12 and 18 -> GCD 6, LCM 36
     // Idea    : Euclid's rule: gcd(a, b) = gcd(b, a % b). Stop when b is 0.
-    //           LCM = (a * b) / GCD.
+    //           LCM = (a / GCD) * b.
     // Interviewer may ask: "Why divide before multiplying in LCM?"
     //   -> (a / gcd) * b avoids overflow.
     // ---------------------------------------------------------------------
@@ -470,7 +470,7 @@ public class WitchDsaStreamPrep {
     }
 
     static int lcm(int a, int b) {
-        return (a * b) / gcd(a, b);
+        return (a / gcd(a, b)) * b;      // divide first to avoid overflow
     }
 
     // ---------------------------------------------------------------------
