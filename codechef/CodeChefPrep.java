@@ -1,3 +1,5 @@
+package codechef;
+
 import java.math.BigInteger;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -14,8 +16,8 @@ import java.util.function.Consumer;
  * here is only a short summary in simple words.
  *
  * HOW TO USE
- *   javac CodeChefPrep.java
- *   java CodeChefPrep
+ *   javac codechef/CodeChefPrep.java          (from the project folder)
+ *   java codechef.CodeChefPrep
  *   (type the problem number H01..H24 as 1..24, then the sample input)
  *
  * SUBMITTING ON CODECHEF

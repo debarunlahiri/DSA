@@ -1,3 +1,5 @@
+package codeforces;
+
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -17,8 +19,8 @@ import java.util.function.Consumer;
  * gives the question, input, output and a sample ("/" means a new line).
  *
  * HOW TO USE
- *   javac CodeforcesPrep2.java
- *   java CodeforcesPrep2
+ *   javac codeforces/CodeforcesPrep2.java          (from the project folder)
+ *   java codeforces.CodeforcesPrep2
  *   (type the problem number 1..57, then the input)
  */
 public class CodeforcesPrep2 {

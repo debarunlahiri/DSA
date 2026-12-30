@@ -1,3 +1,5 @@
+package codeforces;
+
 import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -14,8 +16,8 @@ import java.util.function.Consumer;
  * are written in our own words. In a sample, "/" means a new line.
  *
  * HOW TO USE
- *   javac CodeforcesPrep4.java
- *   java CodeforcesPrep4
+ *   javac codeforces/CodeforcesPrep4.java          (from the project folder)
+ *   java codeforces.CodeforcesPrep4
  *   (type the problem number 1..40, then the input)
  */
 public class CodeforcesPrep4 {

@@ -1,3 +1,5 @@
+package codechef;
+
 import java.util.Arrays;
 import java.util.List;
 import java.util.Scanner;
@@ -10,8 +12,8 @@ import java.util.function.Consumer;
  * in our own words. In a sample, "/" means a new line.
  *
  * HOW TO USE
- *   javac CodeChefPrep3.java
- *   java CodeChefPrep3
+ *   javac codechef/CodeChefPrep3.java          (from the project folder)
+ *   java codechef.CodeChefPrep3
  *   (type the problem number 1..17, then the input)
  */
 public class CodeChefPrep3 {

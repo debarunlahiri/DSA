@@ -1,3 +1,5 @@
+package codechef;
+
 import java.util.ArrayDeque;
 import java.util.Arrays;
 import java.util.Deque;
@@ -15,8 +17,8 @@ import java.util.function.Consumer;
  * In a sample, "/" means a new line.
  *
  * HOW TO USE
- *   javac CodeChefPrep2.java
- *   java CodeChefPrep2
+ *   javac codechef/CodeChefPrep2.java          (from the project folder)
+ *   java codechef.CodeChefPrep2
  *   (type the problem number 1..30, then the input)
  */
 public class CodeChefPrep2 {

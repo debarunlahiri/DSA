@@ -1,3 +1,5 @@
+package codeforces;
+
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -15,8 +17,8 @@ import java.util.function.Consumer;
  * here is only a short summary in simple words.
  *
  * HOW TO USE
- *   javac CodeforcesPrep.java
- *   java CodeforcesPrep
+ *   javac codeforces/CodeforcesPrep.java          (from the project folder)
+ *   java codeforces.CodeforcesPrep
  *   (type the problem number C01..C30 as 1..30, then the sample input)
  *
  * SUBMITTING ON CODEFORCES

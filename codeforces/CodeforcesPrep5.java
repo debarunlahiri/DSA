@@ -1,3 +1,5 @@
+package codeforces;
+
 import java.util.Arrays;
 import java.util.List;
 import java.util.Scanner;
@@ -10,8 +12,8 @@ import java.util.function.Consumer;
  * questions are written in our own words. In a sample, "/" means a new line.
  *
  * HOW TO USE
- *   javac CodeforcesPrep5.java
- *   java CodeforcesPrep5
+ *   javac codeforces/CodeforcesPrep5.java          (from the project folder)
+ *   java codeforces.CodeforcesPrep5
  *   (type the problem number 1..39, then the input)
  */
 public class CodeforcesPrep5 {
