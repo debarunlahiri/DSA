@@ -114,15 +114,15 @@ The brute force for most of these questions is two nested loops: for every eleme
 
 `seen.put(a[i], i);` writes the current number into the register so that a later element can find it.
 
-### What to say in the interview
+### How to explain it out loud
 
-"The brute force checks every pair, which is O(n squared). The inner loop is only looking for one specific value, so I will keep the values I have seen in a hash map. That gives O(n) time, and I pay O(n) extra memory for it." Saying the trade-off (more memory for less time) is what interviewers want to hear.
+"The brute force checks every pair, which is O(n squared). The inner loop is only looking for one specific value, so I will keep the values I have seen in a hash map. That gives O(n) time, and I pay O(n) extra memory for it." Always mention the trade-off: more memory for less time.
 
 **Cost:** O(n) time, O(n) space.
 **Watch out:** compare `Integer` values with `equals`, not `==`. Use `getOrDefault` or `merge` for counting.
 **Follow-up:** "Do it with O(1) extra space." If sorting is allowed, use two pointers.
 
-### Sample interview question
+### Sample question
 
 Given an array of numbers, return the first value that appears twice. Return -1 if all are different.
 
@@ -245,7 +245,7 @@ There are three common styles. **Opposite ends** (pairs, palindromes, container 
 
 `else right--;` moves to a smaller large value, to bring the sum down.
 
-### What to say in the interview
+### How to explain it out loud
 
 "Because the array is sorted, comparing the sum with the target tells me which end can be discarded safely. Each step discards one element, so it is O(n) time and O(1) extra space. If the array were not sorted, sorting would cost O(n log n), or I could use a hash map in O(n) with extra memory."
 
@@ -253,7 +253,7 @@ There are three common styles. **Opposite ends** (pairs, palindromes, container 
 **Watch out:** skip equal values when the answer must not repeat pairs.
 **Follow-up:** "Why is it safe to move that pointer?" Say which pairs you discard and why none of them can work.
 
-### Sample interview question
+### Sample question
 
 A sorted array and a target are given. Return the positions (starting at 1) of two numbers that add up to the target.
 
@@ -382,15 +382,15 @@ It works only when shrinking or growing has a predictable effect. With positive 
 
 `best = Math.max(best, right - left + 1);` measures the window, which is now valid. The `+ 1` is needed because both ends are included.
 
-### What to say in the interview
+### How to explain it out loud
 
-"Although there is a loop inside a loop, `left` only ever moves forward. Across the whole run it moves at most n times, so the total work is O(n)." Interviewers often ask exactly this, so be ready for it.
+"Although there is a loop inside a loop, `left` only ever moves forward. Across the whole run it moves at most n times, so the total work is O(n)." People often ask exactly this, so be ready for it.
 
 **Cost:** O(n), because each index enters and leaves once.
 **Watch out:** with negative numbers, a sum window does not work. Use prefix sum with a HashMap.
 **Follow-up:** "Count the subarrays with exactly k distinct values." Answer: atMost(k) - atMost(k - 1).
 
-### Sample interview question
+### Sample question
 
 Find the length of the smallest subarray of positive numbers whose sum is at least S.
 
@@ -521,7 +521,7 @@ The second use is deeper. A subarray has sum k exactly when `runningNow - runnin
 
 `seen.merge(running, 1, Integer::sum);` then records the current total. The order matters: if k is 0 and you record first, you count empty subarrays.
 
-### What to say in the interview
+### How to explain it out loud
 
 "A sliding window needs the sum to move in one direction, which fails with negatives. Prefix sums with a hash map do not care about signs, and run in O(n) time and O(n) space."
 
@@ -529,7 +529,7 @@ The second use is deeper. A subarray has sum k exactly when `runningNow - runnin
 **Watch out:** use `long`. Keep the extra 0 at the start.
 **Follow-up:** "What if values change between queries?" Use a Fenwick tree (pattern 25).
 
-### Sample interview question
+### Sample question
 
 Return the index where the sum on the left equals the sum on the right, or -1.
 
@@ -656,7 +656,7 @@ The limitation is important. It works when all updates happen first and reading 
 
 `max = Math.max(max, running);` answers the common question "what is the largest value at the end?".
 
-### What to say in the interview
+### How to explain it out loud
 
 "Applying each update directly is O(n) per update, O(n * m) in total. I only mark the two boundaries, which is O(1) per update, and rebuild with one pass, so O(n + m)."
 
@@ -664,7 +664,7 @@ The limitation is important. It works when all updates happen first and reading 
 **Watch out:** size n + 1, so that r + 1 is a valid index.
 **Follow-up:** "What if queries come between updates?" Use a segment tree or Fenwick tree.
 
-### Sample interview question
+### Sample question
 
 There are n flights. Each booking (first, last, seats) reserves seats on every flight in that range. Return the seats per flight.
 
@@ -786,7 +786,7 @@ The deeper idea is not "sorted array" but "**a yes/no property that changes only
 
 `else high = mid;` says `mid` is large enough, but an earlier element might be too, so `mid` stays as a candidate.
 
-### What to say in the interview
+### How to explain it out loud
 
 "Each comparison halves the search space, so it is O(log n). I am looking for the first position where the condition becomes true, and my loop keeps that position inside `[low, high]` at all times." That last sentence is called the invariant, and stating it shows you did not just memorise the code.
 
@@ -794,7 +794,7 @@ The deeper idea is not "sorted array" but "**a yes/no property that changes only
 **Watch out:** off-by-one errors and endless loops. Test with 1 and 2 elements. `Arrays.binarySearch` does not promise the first of equal values.
 **Follow-up:** "Count how many times x appears." Do lowerBound(x + 1) - lowerBound(x).
 
-### Sample interview question
+### Sample question
 
 Find the position of a target in a sorted array that was rotated. Values are distinct.
 
@@ -925,7 +925,7 @@ Notice that you are not searching the input array at all. You are searching the 
 
 `if (used <= days) high = mid;` means `mid` is good enough, and we try to find something smaller. Otherwise `low = mid + 1`.
 
-### What to say in the interview
+### How to explain it out loud
 
 "The answer is monotonic: if capacity C works, C + 1 also works. Each check is O(n) and there are O(log(sum)) checks, so the total is O(n log(sum))."
 
@@ -933,7 +933,7 @@ Notice that you are not searching the input array at all. You are searching the 
 **Watch out:** choose limits that surely contain the answer. For "maximize the minimum", use `mid = low + (high - low + 1) / 2`.
 **Follow-up:** "Prove that binary search is valid." Show that if X works, every larger X works too.
 
-### Sample interview question
+### Sample question
 
 Koko has piles of bananas and h hours. Each hour she eats up to k from one pile. Find the smallest k that finishes in time.
 
@@ -1058,7 +1058,7 @@ Kadane's algorithm is really a tiny dynamic programming solution. `current` mean
 
 `best = Math.max(best, current);` remembers the highest value `current` ever had, even if it falls later.
 
-### What to say in the interview
+### How to explain it out loud
 
 "At every index I keep the best subarray ending there. It either extends the previous one or starts fresh. That is O(n) time and O(1) space." If asked for maximum product, explain that you keep both a maximum and a minimum, because multiplying two negatives gives a large positive.
 
@@ -1066,7 +1066,7 @@ Kadane's algorithm is really a tiny dynamic programming solution. `current` mean
 **Watch out:** start with `a[0]`, not 0, or an all-negative array gives the wrong answer.
 **Follow-up:** "Maximum product subarray." Keep both the largest and smallest product, since a negative number swaps them.
 
-### Sample interview question
+### Sample question
 
 Return the largest sum of any non-empty contiguous subarray.
 
@@ -1193,7 +1193,7 @@ To find next **smaller** elements, flip the comparison so the stack increases. T
 
 `stack.push(i);` puts the current index on the stack to wait.
 
-### What to say in the interview
+### How to explain it out loud
 
 "There is a loop inside a loop, but every index is pushed exactly once and popped at most once, so the total is at most 2n operations, which is O(n)."
 
@@ -1201,7 +1201,7 @@ To find next **smaller** elements, flip the comparison so the stack increases. T
 **Watch out:** store indices, not values. Decide between `<` and `<=` for equal elements.
 **Follow-up:** "The array is circular." Loop to 2n and use `i % n`.
 
-### Sample interview question
+### Sample question
 
 For each day's temperature, how many days until a warmer one? Use 0 if none.
 
@@ -1326,14 +1326,14 @@ A heap could also find each maximum, but it cannot remove the expired element ch
 
 `if (i >= k - 1) System.out.print(a[q.peekFirst()] + " ");` prints the maximum once the first window of size k is complete.
 
-### What to say in the interview
+### How to explain it out loud
 
 "Each index enters the deque once and leaves at most once, so it is O(n) time and O(k) space. It is better than a heap because expired and useless elements are removed immediately."
 
 **Cost:** O(n). A heap would take O(n log n).
 **Watch out:** remove the expired index from the front.
 
-### Sample interview question
+### Sample question
 
 Print the maximum of every window of size 3.
 
@@ -1456,7 +1456,7 @@ The surprising part for beginners: to find the k **largest**, use a **min**-heap
 
 `int kth = heap.peek();` looks at the top without removing it.
 
-### What to say in the interview
+### How to explain it out loud
 
 "Sorting costs O(n log n). A heap of size k costs O(n log k) and only O(k) memory, which matters when n is huge and k is small. If I only need it once and may reorder the array, quickselect is O(n) on average."
 
@@ -1464,7 +1464,7 @@ The surprising part for beginners: to find the k **largest**, use a **min**-heap
 **Watch out:** Java's default is a min-heap. For a max-heap use `Collections.reverseOrder()`. Avoid `(a, b) -> a - b`, which can overflow.
 **Follow-up:** "Can you do better on average?" Quickselect, O(n) on average.
 
-### Sample interview question
+### Sample question
 
 Return the k most frequent numbers.
 
@@ -1588,7 +1588,7 @@ Choose the sort key by the question. To **merge**, sort by start. To **keep as m
 
 `else merged.add(cur.clone());` begins a new block. The clone stops us from changing the caller's data.
 
-### What to say in the interview
+### How to explain it out loud
 
 "I sort by start, then one pass is enough because only the last block can overlap the next interval. O(n log n) for sorting and O(n) for the output."
 
@@ -1596,7 +1596,7 @@ Choose the sort key by the question. To **merge**, sort by start. To **keep as m
 **Watch out:** ask whether [1,2] and [2,3] count as overlapping.
 **Follow-up:** "How many rooms?" Sort starts and ends separately, or use a min-heap of end times.
 
-### Sample interview question
+### Sample question
 
 Given meeting times, find the fewest rooms needed.
 
@@ -1724,7 +1724,7 @@ The sorting happens in O(n), faster than ordinary sorting, because each swap put
 
 `return n + 1;` covers the case where every chair is correct.
 
-### What to say in the interview
+### How to explain it out loud
 
 "The inner while looks expensive, but every swap seats one value permanently, so there are at most n swaps in total. That gives O(n) time and O(1) space."
 
@@ -1732,7 +1732,7 @@ The sorting happens in O(n), faster than ordinary sorting, because each swap put
 **Watch out:** compare values (`a[a[i] - 1] != a[i]`), or duplicates loop for ever.
 **Follow-up:** "You may not change the array." Use a sum, XOR, or cycle detection.
 
-### Sample interview question
+### Sample question
 
 An array holds n numbers from 1 to n. Some appear twice. Find all numbers that are missing.
 
@@ -1857,7 +1857,7 @@ To find where the loop begins: let the straight part have length F and the meeti
 
 `return null;` is reached only when the list ends.
 
-### What to say in the interview
+### How to explain it out loud
 
 "A HashSet of visited nodes also works but uses O(n) memory. Two speeds give the same result in O(n) time and O(1) space."
 
@@ -1865,7 +1865,7 @@ To find where the loop begins: let the straight part have length F and the meeti
 **Watch out:** check both `fast` and `fast.next` for null.
 **Follow-up:** "Why does moving one pointer to the head find the start?" The distance from the head to the start equals the distance from the meeting point to the start, apart from whole loops.
 
-### Sample interview question
+### Sample question
 
 An array of n + 1 numbers holds values 1 to n, with one repeated. Find it without changing the array, using O(1) space.
 
@@ -2006,7 +2006,7 @@ The power comes from **pruning**: as soon as a partial choice can no longer lead
 
 `path.remove(path.size() - 1);` undoes the choice, leaving the path as it was before.
 
-### What to say in the interview
+### How to explain it out loud
 
 "The search tree has 2^n leaves for subsets, so exponential time is unavoidable when every answer must be listed. I keep it efficient by pruning dead branches early."
 
@@ -2014,7 +2014,7 @@ The power comes from **pruning**: as soon as a partial choice can no longer lead
 **Watch out:** add a copy of the path. To avoid repeated answers, sort and skip equal neighbours.
 **Follow-up:** "Only count the answers." That often becomes dynamic programming.
 
-### Sample interview question
+### Sample question
 
 Given distinct candidates and a target, list all combinations that add to the target. A number may be reused.
 
@@ -2141,7 +2141,7 @@ To count the groups, look at every node. If it has not been visited, you have fo
 
 The caller loops over all cells and, on each remaining '1', adds one to the count and calls `dfs`.
 
-### What to say in the interview
+### How to explain it out loud
 
 "Every cell is processed a constant number of times, so it is O(rows * columns). Changing the grid saves memory; if the input must not be modified, I use a separate visited array."
 
@@ -2149,7 +2149,7 @@ The caller loops over all cells and, on each remaining '1', adds one to the coun
 **Watch out:** deep recursion can overflow the stack on large grids. Use an explicit stack or BFS.
 **Follow-up:** "Find the area of the largest island."
 
-### Sample interview question
+### Sample question
 
 Count the islands in a grid of 1 (land) and 0 (water).
 
@@ -2293,7 +2293,7 @@ The "node" does not have to be a place. It can be any **state**: a lock showing 
 
 `if (dist[v] < 0)` accepts only new nodes. Set the distance **now**, when adding; if you wait until removal, the same node enters the queue many times.
 
-### What to say in the interview
+### How to explain it out loud
 
 "All edges have equal weight, so BFS gives shortest distances in O(V + E). For several sources I put them all in the queue with distance 0 at the start, rather than running BFS from each."
 
@@ -2301,7 +2301,7 @@ The "node" does not have to be a place. It can be any **state**: a lock showing 
 **Watch out:** mark a node visited when you add it, not when you remove it.
 **Follow-up:** "Print the path." Store the parent of each node.
 
-### Sample interview question
+### Sample question
 
 Every minute, fresh oranges next to a rotten one become rotten. How many minutes until none is fresh? (-1 if impossible.)
 
@@ -2450,7 +2450,7 @@ The improvement step is called **relaxing** an edge: "is it cheaper to reach v b
 
 `if (next < dist[e[0]]) { dist[e[0]] = next; pq.add(...); }` records the better route.
 
-### What to say in the interview
+### How to explain it out loud
 
 "With a binary heap this is O((V + E) log V). If all weights were equal I would use BFS, and with negative weights Bellman-Ford."
 
@@ -2458,7 +2458,7 @@ The improvement step is called **relaxing** an edge: "is it cheaper to reach v b
 **Watch out:** it fails with negative weights. Use Bellman-Ford then.
 **Follow-up:** "At most k stops." Add the number of stops to the state, or run Bellman-Ford k + 1 rounds.
 
-### Sample interview question
+### Sample question
 
 A signal starts at node 1. Each edge (u, v, t) takes t time. When have all nodes received it? (-1 if never.)
 
@@ -2602,7 +2602,7 @@ It applies only to directed graphs without cycles, and there may be many correct
 
 `boolean hasCycle = order.size() < n;` reports whether some tasks could never start.
 
-### What to say in the interview
+### How to explain it out loud
 
 "Each node is queued once and each edge is examined once, so O(V + E). The same algorithm detects cycles for free."
 
@@ -2610,7 +2610,7 @@ It applies only to directed graphs without cycles, and there may be many correct
 **Watch out:** get the edge direction right: prerequisite -> course.
 **Follow-up:** "Is the order unique?" Only if the queue never holds more than one task.
 
-### Sample interview question
+### Sample question
 
 There are n courses and pairs (a, b) meaning b comes before a. Return an order to take them all, or nothing if impossible.
 
@@ -2757,7 +2757,7 @@ Before use, set `parent[i] = i` and `size[i] = 1`: everyone leads a group of one
 
 `parent[y] = x; size[x] += size[y];` joins them.
 
-### What to say in the interview
+### How to explain it out loud
 
 "DFS would have to search again after every new edge. Union-Find updates incrementally, with almost O(1) amortised time per operation."
 
@@ -2765,7 +2765,7 @@ Before use, set `parent[i] = i` and `size[i] = 1`: everyone leads a group of one
 **Watch out:** set `parent[i] = i` and `size[i] = 1` first. Compare leaders, not parents.
 **Follow-up:** "Edges are removed instead." Process the queries backwards.
 
-### Sample interview question
+### Sample question
 
 Edges are added one by one to a tree of n nodes, plus one extra. Return the edge that creates a cycle.
 
@@ -2906,7 +2906,7 @@ There are two styles. **Memoization** (top down) writes the natural recursion an
 
 `return dp[amount] > amount ? -1 : dp[amount];` translates "still infinity" into -1.
 
-### What to say in the interview
+### How to explain it out loud
 
 "A greedy choice can fail here, so I consider every last coin. There are `amount` states with one loop over the coins each, so O(amount * coins) time and O(amount) space."
 
@@ -2914,7 +2914,7 @@ There are two styles. **Memoization** (top down) writes the natural recursion an
 **Watch out:** in 0/1 knapsack with one array, loop the capacity downwards, or an item is used twice.
 **Follow-up:** "Print the chosen items", or "Reduce the memory".
 
-### Sample interview question
+### Sample question
 
 Find the length of the longest common subsequence of two strings.
 
@@ -3037,7 +3037,7 @@ Choosing the shortest meeting, or the one that starts first, sounds reasonable a
 
 `count++; freeAt = m[1];` books it and notes when the room becomes free.
 
-### What to say in the interview
+### How to explain it out loud
 
 "Picking the earliest ending meeting leaves the most time for the rest, and by an exchange argument it is part of some optimal answer. Sorting makes it O(n log n)."
 
@@ -3045,7 +3045,7 @@ Choosing the shortest meeting, or the one that starts first, sounds reasonable a
 **Watch out:** test small counterexamples. For coins {1, 3, 4} and amount 6, greedy gives 4+1+1 but 3+3 is better.
 **Follow-up:** "Why is greedy correct here?" Use an exchange argument: swapping your choice into any optimal answer does not make it worse.
 
-### Sample interview question
+### Sample question
 
 a[i] is the longest jump from position i. Can you reach the last position?
 
@@ -3179,7 +3179,7 @@ A HashSet can tell whether a whole word exists, but cannot efficiently answer "w
 
 Searching follows the same steps but returns false as soon as a child is missing.
 
-### What to say in the interview
+### How to explain it out loud
 
 "Insert and search cost O(L), the length of the word, no matter how many words are stored. The price is memory, up to 26 references per node."
 
@@ -3187,7 +3187,7 @@ Searching follows the same steps but returns false as soon as a child is missing
 **Watch out:** `end` separates a full word from a prefix. `next[26]` assumes lowercase letters only.
 **Follow-up:** "Count words with a given prefix." Keep a counter in each node.
 
-### Sample interview question
+### Sample question
 
 Design a type with insert(word), search(word) and startsWith(prefix).
 
@@ -3339,14 +3339,14 @@ A set of up to 30 items can also be written as one integer: bit i is on when ite
 
 `if ((mask & (1 << i)) != 0)` asks whether switch i is on, meaning item i is in this subset. Compare with `!= 0`, since the result is 2^i and not 1.
 
-### What to say in the interview
+### How to explain it out loud
 
 "XOR solves it in O(n) time and O(1) space, where a hash set would need O(n) memory. For subsets the cost is O(n * 2^n), fine up to about n = 20."
 
 **Watch out:** use `1L << i` for i of 31 or more. Put brackets around bit operations, because `==` binds tighter than `&`.
 **Follow-up:** "Two numbers appear once." XOR all, pick one set bit, and split the numbers into two groups by it.
 
-### Sample interview question
+### Sample question
 
 Every number appears twice except two. Find those two.
 
@@ -3472,7 +3472,7 @@ In a **Fenwick tree**, `tree[i]` covers a block that ends at i, whose size is th
 
 To **set** a value rather than add, call `add(i, newValue - oldValue)` and remember the new value.
 
-### What to say in the interview
+### How to explain it out loud
 
 "Both operations touch at most about log n entries, so O(log n) each with O(n) memory. I would choose Fenwick for sums because it is short and hard to get wrong."
 
@@ -3480,7 +3480,7 @@ To **set** a value rather than add, call `add(i, newValue - oldValue)` and remem
 **Watch out:** a Fenwick tree starts at index 1. To set a value, add the difference between new and old.
 **Follow-up:** "Update a whole range." Use lazy propagation.
 
-### Sample interview question
+### Sample question
 
 Support two operations on an array: change one value, and return the sum from l to r.
 
@@ -3544,7 +3544,7 @@ Overs 2-5 after review: 39
 
 ---
 
-## How to answer in an interview
+## How to answer a problem out loud
 
 1. **Repeat the question** and ask about size, negatives, duplicates, empty input and sorted order.
 2. **State the brute force** and its cost.
